@@ -4,7 +4,9 @@ In addition to the instructions in the README of this repository, this page aims
 
 Log in to CERN lxplus, and move to some directory where you want to work. There, clone the repository:
 
-```git clone git@github.com:finnlabe/B2G_TriggerEfficiencies.git```
+```
+git clone git@github.com:finnlabe/B2G_TriggerEfficiencies.git
+```
 
 Next, set up the environment that we'll need to run this code.
 
