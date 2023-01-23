@@ -17,7 +17,9 @@ voms-proxy-init -voms cms -rfc
 
 The example directory contains the needed files to run some efficiencies on 2022 run C data. Use the following command inside `/path/to/your/directory/B2G_TriggerEfficiencies`:
 
-```python runTriggerEfficiencies.py -i example/local/inputfiles.txt -r example/local/refTriggers.txt -t example/local/testTriggers.txt -e 22RunD --doJECs --useGoldenJSON```
+```
+python runTriggerEfficiencies.py -i example/local/inputfiles.txt -r example/local/refTriggers.txt -t example/local/testTriggers.txt -e 22RunD --doJECs --useGoldenJSON
+```
 
 This might need a few minutes to run. Afterwards, you'll end up with a new file: `output.root`. To make some plots, you need to create a directory where those will be created, then you can run some example plots:
 
@@ -44,7 +46,7 @@ Here, `${UID}` will make sure that you have the correct file. Then, lets create 
 mkdir workdir
 ./scripts/createFileList.sh "/Muon/Run2022F-PromptNanoAODv10_v1-v2/NANOAOD" workdir/filelist.txt
 python scripts/add_xrootd_redirector.py workdir/filelist.txt "root://xrootd-cms.infn.it/"
-cp examples/local/*.txt workdir/
+cp example/local/*.txt workdir/
 ```
 
 Next, the file list needs to be split into multiple smaller ones, one per condor job (in this example, 25 jobs):
