@@ -58,7 +58,7 @@ python scripts/split_filelist.py workdir/filelist.txt 25 workdir/split_file_list
 To submit these jobs, a condor submit file, and an executable for that, are needed. These can be automatially created from a workdir containing the files we just created, using
 
 ```
-python scripts/create_submit_file.py -w workdir/ -e 22RunF --useGoldenJSON
+python scripts/create_submit_file.py --userID ${UID} -w workdir/ -e 22RunF --useGoldenJSON
 ```
 
 you'll obtain a `condor.sh` in the `workdir`, and a `log` directory, as well as a file called `condor.sub` in your main directory (the name can be altered using the `--submitFile` option. Now, you are ready to submit your jobs using `condor_submit condor.sub`. Follow the progress using `condor_q`, and once the jobs have finished, you'll find the output files in your `workdir` and some info on the job running in the `wordir/log` folder. You'll want to combine all output files using
