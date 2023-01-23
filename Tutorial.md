@@ -4,7 +4,7 @@ In addition to the instructions in the README of this repository, this page aims
 
 Log in to CERN lxplus, and move to some directory where you want to work. There, clone the repository:
 
-`git clone git@github.com:finnlabe/B2G_TriggerEfficiencies.git`
+```git clone git@github.com:finnlabe/B2G_TriggerEfficiencies.git```
 
 Next, set up the environment that we'll need to run this code.
 
@@ -17,7 +17,7 @@ voms-proxy-init -voms cms -rfc
 
 The example directory contains the needed files to run some efficiencies on 2022 run C data. Use the following command inside `/path/to/your/directory/B2G_TriggerEfficiencies`:
 
-`python runTriggerEfficiencies.py -i example/local/inputfiles.txt -r example/local/refTriggers.txt -t example/local/testTriggers.txt -e 22RunD --doJECs --useGoldenJSON`
+```python runTriggerEfficiencies.py -i example/local/inputfiles.txt -r example/local/refTriggers.txt -t example/local/testTriggers.txt -e 22RunD --doJECs --useGoldenJSON```
 
 This might need a few minutes to run. Afterwards, you'll end up with a new file: `output.root`. To make some plots, you need to create a directory where those will be created, then you can run some example plots:
 
@@ -38,8 +38,31 @@ cp /tmp/x509up_u${UID} .
 cd -
 ```
 
-Here, `${UID}` will make sure that you have the correct file. Then, lets create a larger scale example
+Here, `${UID}` will make sure that you have the correct file. Then, lets create a larger scale example to run on condor. For this, we need to get a list of input samples, which can by done using the `dasgoclient`, which was wrapped into a small script. Using `createFileList.sh`, the list is created, and add_xrootd_redirector.py adds a redirector (in this case `root://xrootd-cms.infn.it/`, the European one).
 
+```
+mkdir workdir
+./scripts/createFileList.sh "/Muon/Run2022F-PromptNanoAODv10_v1-v2/NANOAOD" workdir/filelist.txt
+python scripts/add_xrootd_redirector.py workdir/filelist.txt "root://xrootd-cms.infn.it/"
+cp examples/local/*.txt workdir/
+```
 
+Next, the file list needs to be split into multiple smaller ones, one per condor job (in this example, 25 jobs):
 
-TODO continue here
+```
+python scripts/split_filelist.py workdir/filelist.txt 25 workdir/split_file_list/
+```
+
+To submit these jobs, a condor submit file, and an executable for that, are needed. These can be automatially created from a workdir containing the files we just created, using
+
+```
+python scripts/create_submit_file.py -w workdir/ -e 22RunF --useGoldenJSON
+```
+
+you'll obtain a `condor.sh` in the `workdir`, and a `log` directory, as well as a file called `condor.sub` in your main directory (the name can be altered using the `--submitFile` option. Now, you are ready to submit your jobs using `condor_submit condor.sub`. Follow the progress using `condor_q`, and once the jobs have finished, you'll find the output files in your `workdir` and some info on the job running in the `wordir/log` folder. You'll want to combine all output files using
+
+```
+hadd total_output.root output_*.root
+```
+
+and then you'll be able to use the plotting functions as described above.
