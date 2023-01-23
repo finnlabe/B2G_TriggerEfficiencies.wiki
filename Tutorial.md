@@ -46,7 +46,7 @@ Here, `${UID}` will make sure that you have the correct file. Then, lets create 
 mkdir workdir
 ./scripts/createFileList.sh "/Muon/Run2022F-PromptNanoAODv10_v1-v2/NANOAOD" workdir/filelist.txt
 python scripts/add_xrootd_redirector.py workdir/filelist.txt "root://xrootd-cms.infn.it/"
-cp example/local/*.txt workdir/
+cp example/local/*Triggers.txt workdir/
 ```
 
 Next, the file list needs to be split into multiple smaller ones, one per condor job (in this example, 25 jobs):
