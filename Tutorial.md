@@ -1,5 +1,9 @@
 In addition to the instructions in the README of this repository, this page aims to provide an end-to-end tutorial of this tool with concrete commands to test. It is designed to run on CERN lxplus.
 
+# Part 0: Prerequesites
+
+To follow the tutorial below (and use this code) you'll need access to CERN lxplus. Also, the ability to clone this repository from GitHub (so, for example, a ssh key) is required, as well as access to the GRID. For more information on that, please check out the documentation [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookStartingGrid).
+
 # Part 1: Installation
 
 Log in to CERN lxplus, and move to some directory where you want to work. There, clone the repository:
