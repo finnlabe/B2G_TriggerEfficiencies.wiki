@@ -41,9 +41,7 @@ You should find some plots in your `plots` directory, which you can investigate 
 To run on condor, first some setup is needed, which might depend on your local setup. For condor jobs to have GRID access, they need to have access to the temporary file created when activating your GRID proxy. You can copy that file to your afs home space using
 
 ```
-cd
-cp /tmp/x509up_u${UID} .
-cd -
+cp /tmp/x509up_u${UID} ~/
 ```
 
 Here, `${UID}` will make sure that you have the correct file. Then, lets create a larger scale example to run on condor. For this, we need to get a list of input samples, which can by done using the `dasgoclient`, which was wrapped into a small script. Using `createFileList.sh`, the list is created, and add_xrootd_redirector.py adds a redirector (in this case `root://xrootd-cms.infn.it/`, the European one).
