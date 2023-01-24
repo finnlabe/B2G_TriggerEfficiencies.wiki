@@ -1,6 +1,6 @@
 In addition to the instructions in the README of this repository, this page aims to provide an end-to-end tutorial of this tool with concrete commands to test. It is designed to run on CERN lxplus.
 
-Note that condor submission does not work from `eos`, I recommend setting this up (for example) somewhere on /afs/, so following `/afs/cern.ch/user/your_names_first_letter/your_user_name/`.
+Note that condor submission does not work from `eos`, I recommend setting this up (for example) somewhere on /afs/, so following `/afs/cern.ch/user/your_names_first_letter/your_user_name/`. You have limited storage there, however the job outputs are expected to be small (order of kb). A version working on `eos` might be added in the future.
 
 # Part 0: Prerequesites
 
