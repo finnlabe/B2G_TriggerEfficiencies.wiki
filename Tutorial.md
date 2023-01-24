@@ -31,7 +31,7 @@ This might need a few minutes to run. Afterwards, you'll end up with a new file:
 
 ```
 mkdir plots
-python plotEfficiencies -i output.root -o oneFile -t AK8PFJet500 PFHT1050 -v leading_AK8_pt leading_AK8_eta
+python plotEfficiencies.py -i output.root -o oneFile -t AK8PFJet500 PFHT1050 -v leading_AK8_pt leading_AK8_eta
 ```
 
 You should find some plots in your `plots` directory, which you can investigate using your favorite tool, for example `eog`.
