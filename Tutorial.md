@@ -18,7 +18,8 @@ Next, set up the environment that we'll need to run this code.
 
 ```
 source /cvmfs/sft-nightlies.cern.ch/lcg/views/dev3/latest/x86_64-centos7-gcc11-opt/setup.sh
-voms-proxy-init -voms cms -rfc
+voms-proxy-init --voms cms -rfc --valid 168:00 -out $HOME/private/.proxy
+export X509_USER_PROXY=$HOME/private/.proxy
 ```
 
 # Part 2: Running locally
@@ -40,13 +41,7 @@ You should find some plots in your `plots` directory, which you can investigate 
 
 # Part 3: Running on condor
 
-To run on condor, first some setup is needed, which might depend on your local setup. For condor jobs to have GRID access, they need to have access to the temporary file created when activating your GRID proxy. You can copy that file to your afs home space using
-
-```
-cp /tmp/x509up_u${UID} ~/
-```
-
-Here, `${UID}` will make sure that you have the correct file. Then, lets create a larger scale example to run on condor. For this, we need to get a list of input samples, which can by done using the `dasgoclient`, which was wrapped into a small script. Using `createFileList.sh`, the list is created, and add_xrootd_redirector.py adds a redirector (in this case `root://xrootd-cms.infn.it/`, the European one).
+Lets create a larger scale example to run on condor. For this, we need to get a list of input samples, which can by done using the `dasgoclient`, which was wrapped into a small script. Using `createFileList.sh`, the list is created, and add_xrootd_redirector.py adds a redirector (in this case `root://xrootd-cms.infn.it/`, the European one).
 
 ```
 mkdir workdir
@@ -64,7 +59,7 @@ python scripts/split_filelist.py workdir/filelist.txt 25 workdir/split_file_list
 To submit these jobs, a condor submit file, and an executable for that, are needed. These can be automatially created from a workdir containing the files we just created, using
 
 ```
-python scripts/create_submit_file.py --userID ${UID} -w workdir/ -e 22RunF --useGoldenJSON
+python scripts/create_submit_file.py -w workdir/ -e 22RunF --useGoldenJSON
 ```
 
 you'll obtain a `condor.sh` in the `workdir`, and a `log` directory, as well as a file called `condor.sub` in your main directory (the name can be altered using the `--submitFile` option). Now, you are ready to submit your jobs using `condor_submit condor.sub`. Follow the progress using `condor_q`, and once the jobs have finished, you'll find the output files in your `workdir` and some info on the job running in the `wordir/log` folder. You'll want to combine all output files using
